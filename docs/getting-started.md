@@ -15,10 +15,11 @@ cd crates
 cargo run --locked -p pong -- run --offline
 ```
 
-Use **W/S** to move your paddle against the bot. All four graphical examples can
+Use **W/S** to move your paddle against the bot. All five graphical examples can
 start offline without a wallet, funded account, RPC connection, or running server:
 
 ```sh
+cargo run --locked -p kart -- run --offline
 cargo run --locked -p soccer -- run --offline
 cargo run --locked -p shooter -- run --offline
 cargo run --locked -p shooter_airsoft -- run --offline
@@ -39,9 +40,11 @@ controls and assets.
 | [Soccer](../crates/examples/soccer) | A larger game with match phases | Offline, QUIC, FOC |
 | [Shooter](../crates/examples/shooter) | A 3D physics simulation | Offline, QUIC |
 | [Airsoft](../crates/examples/shooter_airsoft) | A playable 3D example with a shipped level | Offline, QUIC |
+| [Kart](../crates/examples/kart) | 3D arcade racing, drift boosts, and items | Offline, QUIC; onchain lobbies and settlement |
 | [Pong FFI](../crates/examples/pong_ffi) | Rust exports, a C header, and a C caller | See its wrapper and feature flags |
 
 The shooter examples' physics simulation is not available in the onchain build.
+Kart also runs its simulation on the host; its program handles lobbies and settlement.
 
 ## Use the library
 

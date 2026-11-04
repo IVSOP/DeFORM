@@ -11,7 +11,8 @@ use better_tokio_select::tokio_select;
 use deform_core::{
     DeformError, DeformGameState, DeformInputs, DeformUserLogic, Pubkey, TickInfo,
     accounts::lobby::{
-        Lobby, LobbyMetadata, LobbyState, not_started::LobbyNotStarted, ongoing::LobbyOngoing,
+        Lobby, LobbyFinished, LobbyMetadata, LobbyState, not_started::LobbyNotStarted,
+        ongoing::LobbyOngoing,
     },
     error::{UserFacingError, UserFacingResult},
 };
@@ -315,6 +316,13 @@ pub async fn match_loop<Q: DeformQuicLogic>(
     info!(lobby_id, "Match loop ended");
 
     mark_match_as_finished(&server, lobby.metadata.id).await?;
+
+    // Settlement and the reliable Finish message must carry a terminal lobby.
+    // Leaving this Ongoing makes clients exit without publishing completion.
+    lobby.state = match lobby.state {
+        LobbyState::Ongoing(ongoing) => LobbyState::Finished(LobbyFinished(ongoing)),
+        state => state,
+    };
 
     server
         .user_server_logic

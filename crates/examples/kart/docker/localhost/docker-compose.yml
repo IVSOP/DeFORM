@@ -1,0 +1,49 @@
+# Local stack for the kart example. Compared to pong's, there is no ephemeral
+# validator: Kart uses a host simulation and on-chain lobbies/settlement. The
+# QUIC server is the realtime authority.
+#
+# NOTE: surfpool deploys whatever is in anchor_program/target — run
+# `anchor_program/build_kart.sh` first so the deployed program is the one built
+# with the `kart` feature.
+services:
+  surfpool:
+    # image: surfpool/surfpool
+    # local image built with `docker buildx build --platform linux/amd64 -t surfpool/surfpool:programsubscribe-local --load .` on the surfpool repo
+    image: surfpool/surfpool:programsubscribe-local
+    container_name: surfpool-instance
+    ports:
+    - "8899:8899"
+    - "8900:8900"
+    volumes:
+      - ../../../../../surfpool/:/workspace
+      - ../../../../../anchor_program/target:/artifacts:ro
+      - ../../../../../anchor_program/PRIVATE_DO_NOT_PUBLISH_THIS/admin.json:/root/.config/solana/id.json:ro
+    # Fork devnet, same as pong's stack (harmless here, and it keeps the two stacks
+    # interchangeable — devnet is required whenever the ephemeral validator runs).
+    command: start --no-tui --network devnet
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          curl -fsS -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"getHealth"}' http://127.0.0.1:8899 | grep -q ok
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  kart_server:
+    depends_on:
+      surfpool:
+        condition: service_healthy
+    image: kart-server:0.1.0
+    pull_policy: never
+    container_name: kart-server
+    ports:
+      - "4433:4433/udp"
+    volumes:
+      - ../../../../../anchor_program/PRIVATE_DO_NOT_PUBLISH_THIS/admin.json:/app/admin.json:ro
+    environment:
+      - RUST_LOG=info
+      - KEYPAIR_PATH=admin.json
+      - RPC_URL=http://surfpool:8899
+    restart: unless-stopped

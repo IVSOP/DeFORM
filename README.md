@@ -27,7 +27,7 @@ and the platform's Bevy dependencies.
 
 [Pong](crates/examples/pong) is the smallest example to read and adapt.
 Other examples: [Soccer](crates/examples/soccer), [Shooter](crates/examples/shooter),
-[Airsoft](crates/examples/shooter_airsoft), and [Pong FFI / C](crates/examples/pong_ffi).
+[Airsoft](crates/examples/shooter_airsoft), [Kart](crates/examples/kart), and [Pong FFI / C](crates/examples/pong_ffi).
 
 ## Use the library
 
@@ -85,7 +85,7 @@ and call `client.shutdown()` when leaving. DeFORM handles simulation timing.
 
 Start offline. QUIC also needs Solana for lobbies and settlement; FOC needs a
 deployed game program and a scheduled tick crank. Pong and Soccer support all
-three backends; the shooter examples support offline and QUIC.
+three backends; Kart and the shooter examples support offline and QUIC.
 
 See the [setup and integration guide](docs/getting-started.md) for dependencies,
 Pong launch commands, a game-loop snippet, and networked setup.

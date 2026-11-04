@@ -647,19 +647,14 @@ impl<Q: DeformQuicLogic + Send + 'static> QuicBackend<Q> {
         }
 
         // when leaving, if the game has finished, set the final visual state to the state of the lobby
-        if let LobbyState::Finished(mut finished) = self.remote_lobby.state {
-            if let Some(tick_info) = self.info_per_tick.get(&self.local_tick) {
-                let visual_state = tick_info.clone();
-                {
-                    let mut shared = self
-                        .backend_state
-                        .lock()
-                        .map_err(|_| DeformError::LockPoisoned)?;
-
-                    finished.0.tick_info = visual_state;
-                    shared.lobby.state = LobbyState::Finished(finished);
-                }
-            }
+        if let LobbyState::Finished(finished) = self.remote_lobby.state {
+            // The authority owns final positions/scores. A local prediction may
+            // differ, or have been pruned, and must not replace the settled result.
+            let mut shared = self
+                .backend_state
+                .lock()
+                .map_err(|_| DeformError::LockPoisoned)?;
+            shared.lobby.state = LobbyState::Finished(finished);
         }
 
         self.connection.close(quinn::VarInt::from_u32(0), b"done");

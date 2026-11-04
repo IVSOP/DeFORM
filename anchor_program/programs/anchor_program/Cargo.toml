@@ -24,9 +24,11 @@ pong = ["dep:pong", "pong/20hz"]
 shooter = ["dep:shooter"]
 shooter_airsoft = ["dep:shooter_airsoft"]
 soccer = ["dep:soccer", "soccer/20hz"]
+kart = ["dep:kart"]
 
 
 [dependencies]
+kart = { path = "../../../crates/examples/kart", default-features = false, features = ["anchor"], optional = true }
 anchor-lang = "1.0.2"
 ephemeral-rollups-sdk = { version = "0.15.5", features = ["anchor"] }
 deform_core = { path = "../../../crates/deform_core", default-features = false, features = ["anchor"] }

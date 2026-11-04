@@ -66,7 +66,7 @@ if [[ ( "$DRY_RUN" == false || "$RECOVER_LOCAL" == true ) && ! -f "$ADMIN_PATH" 
 fi
 
 # An explicit RPC overrides any RPC_URL inherited from the caller.
-SOCCER=(cargo run --quiet --locked --manifest-path "$SCRIPT_DIR/Cargo.toml"
+SOCCER=(cargo run --locked --manifest-path "$SCRIPT_DIR/Cargo.toml"
     -p soccer --no-default-features --features bin,anchor,20hz --
     --rpc-url https://api.devnet.solana.com)
 
