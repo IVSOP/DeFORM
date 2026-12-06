@@ -180,10 +180,10 @@ match the validator used by the game.
 
 The repository includes [`build_pong.sh`](../anchor_program/build_pong.sh) for the
 program/client build, a [local Docker stack](../crates/examples/pong/docker/localhost),
-and a [two-client launcher](../crates/examples/pong/run.sh). These are development
-setups: the Compose file expects built program artifacts, an admin keypair, and
-the custom `surfpool/surfpool:programsubscribe-local` image. Prepare those before
-using the launcher. Rebuild the program, server, and clients together when game
+and a [two-client launcher](../crates/examples/pong/run.sh). Before using the
+launcher, build the program artifacts and configure the admin keypair. Docker
+Compose pulls the pinned [Surfpool 1.9.0 image](https://hub.docker.com/layers/surfpool/surfpool/1.9.0/images/sha256-dd4b3d1891b6a48c85e04de634f60a2a531f49fe409ef5f2ef274330617bdea9).
+Rebuild the program, server, and clients together when game
 types or tick-rate features change; Pong defaults to `20hz`, and its `20hz` and
 `60hz` features must not be enabled together.
 

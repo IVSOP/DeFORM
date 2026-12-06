@@ -197,8 +197,9 @@ bundle names, and help text together.
   reference. The local base layer uses RPC/WS ports 8899/8900; QUIC is UDP 4433.
   Point the container server at `http://surfpool:8899`. FOC stacks also build
   `magicblock/Dockerfile` and mount its config, exposing ER RPC/WS 7799/7800.
-  Preserve the required custom `surfpool/surfpool:programsubscribe-local` image
-  prerequisite. Check service readiness/dependencies when adapting Compose.
+  Keep the Surfpool image pinned by digest and check service readiness and
+  dependencies when adapting Compose. The reference stacks use the
+  [Surfpool 1.9.0 image](https://hub.docker.com/layers/surfpool/surfpool/1.9.0/images/sha256-dd4b3d1891b6a48c85e04de634f60a2a531f49fe409ef5f2ef274330617bdea9).
 - These localhost stacks share fixed ports, service names, program artifacts,
   and the program ID. Run one at a time unless deliberately isolating them.
 - `docker/devnet/docker-compose.yml` and `run.sh`: ship only the QUIC server;

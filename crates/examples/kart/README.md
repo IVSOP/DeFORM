@@ -83,10 +83,10 @@ another game overwrites these artifacts. Rebuild kart before launching its stack
 and run only one example stack at a time because their ports and program ID are
 shared.
 
-Local prerequisites are Docker with Compose, the custom
-`surfpool/surfpool:programsubscribe-local` image used by the other examples,
-the program artifacts above, the configured admin keypair at
+Local prerequisites are Docker with Compose, the program artifacts above, the
+configured admin keypair at
 `anchor_program/PRIVATE_DO_NOT_PUBLISH_THIS/admin.json`, and funded test wallets.
+Docker Compose pulls the pinned [Surfpool 1.9.0 image](https://hub.docker.com/layers/surfpool/surfpool/1.9.0/images/sha256-dd4b3d1891b6a48c85e04de634f60a2a531f49fe409ef5f2ef274330617bdea9).
 The local stack runs Surfpool on RPC/WS ports 8899/8900 and the QUIC authority on
 UDP 4433. It does not need an ephemeral validator.
 

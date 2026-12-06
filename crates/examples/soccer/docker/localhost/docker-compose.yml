@@ -1,8 +1,8 @@
 services:
   surfpool:
-    # image: surfpool/surfpool
-    # local image built with `docker buildx build --platform linux/amd64 -t surfpool/surfpool:programsubscribe-local --load .` on the surfpool repo
-    image: surfpool/surfpool:programsubscribe-local
+    # Surfpool 1.9.0 image on Docker Hub
+    # https://hub.docker.com/layers/surfpool/surfpool/1.9.0/images/sha256-dd4b3d1891b6a48c85e04de634f60a2a531f49fe409ef5f2ef274330617bdea9
+    image: docker.io/surfpool/surfpool@sha256:dd4b3d1891b6a48c85e04de634f60a2a531f49fe409ef5f2ef274330617bdea9
     container_name: surfpool-instance
     ports:
     - "8899:8899"
