@@ -1,5 +1,3 @@
-# On x86_64 NixOS with nix-ld, run nix-shell here, then ./build_pong.sh
-# or cargo build-sbf. The first build downloads platform-tools to ~/.cache/solana.
 {
   pkgs ? import <nixpkgs> { },
 }:
@@ -11,7 +9,7 @@ let
     hash = "sha256-UcFYp7ZtttmAKv5ZzXPm14koeREUtVVn3lwHMuiHcOs=";
   };
 
-  # Extract only cargo-build-sbf 4.5.0. The user's Solana CLI can update separately.
+  # Agave 4.4.2 bundles cargo-build-sbf 4.5.0.
   agave = pkgs.fetchurl {
     url = "https://github.com/anza-xyz/agave/releases/download/v4.4.2/solana-release-x86_64-unknown-linux-gnu.tar.bz2";
     hash = "sha256-Fl0p+oH4oLzlfGRxJOOLPg8aA/7bspwtGX3xp4BGexs=";
@@ -22,17 +20,19 @@ let
     install -Dm755 solana-release/bin/cargo-build-sbf "$out/libexec/cargo-build-sbf"
   '';
 
-  # Anchor 1.0.2 requests v1.52. Use the same compiler and SBPF target as direct builds.
   sbf = pkgs.writeShellScriptBin "cargo-build-sbf" ''
     if [[ $1 == build-sbf ]]; then shift; fi
+
+    # Anchor 1.0.2 hardcodes v1.52. Drop it so both build commands use v1.58.
     if [[ $1 == --tools-version && $2 == v1.52 ]]; then shift 2; fi
-    # The workspace also contains host-only tests, which cannot target SBF.
+
+    # Building the entire workspace pulls in host-only networking code from tests/.
     manifest=()
     if [[ -f programs/anchor_program/Cargo.toml ]]; then
       manifest=(--manifest-path programs/anchor_program/Cargo.toml)
     fi
     platform=(--tools-version v1.58)
-    arch=(--arch v0)
+    arch=(--arch v0) # cargo-build-sbf 4.5.0 defaults to v3.
     for arg in "$@"; do
       case "$arg" in
         --) break ;;
